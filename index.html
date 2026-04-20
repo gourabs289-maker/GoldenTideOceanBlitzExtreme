@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Golden Tide: Ocean Blitz</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <div id="app">
+  <audio id="bg-music" loop preload="auto">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+  </audio>
+
+  <canvas id="gameCanvas"></canvas>
+
+  <div id="ui">
+    <div id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="hud-pill" id="hud-distance">0m / 12,000m</div>
+        <div class="hud-pill" id="hud-biome">Blue Open Sea</div>
+      </div>
+
+      <div class="hud-center">
+        <div class="hud-big" id="hud-lives">Lifelines: 3</div>
+        <div class="hud-big gold" id="hud-score">Score: 0 / 10</div>
+        <div class="hud-small" id="hud-combo">Combo: x1</div>
+        <div class="hud-small cyan" id="hud-power">Power-Up: None</div>
+      </div>
+
+      <div class="hud-right">
+        <button id="pause-btn" class="mini-btn">Pause</button>
+      </div>
+    </div>
+
+    <div id="boss-hud" class="hidden">
+      <div class="boss-label">Golden Sea Guardian</div>
+      <div class="boss-bar-wrap">
+        <div id="boss-bar"></div>
+      </div>
+    </div>
+
+    <div id="menu-screen" class="screen">
+      <div class="panel hero">
+        <div class="eyebrow">Premium Arcade Ocean Combat Racer</div>
+        <h1>Golden Tide: Ocean Blitz</h1>
+        <p class="lead">
+          Race through six mythic neon ocean biomes, destroy enemy fish and dangerous ocean animals,
+          earn lifelines every 10 score, reach the golden sea, and defeat the Golden Sea Guardian.
+        </p>
+
+        <div class="brief-grid">
+          <div class="brief-card">
+            <div class="brief-title">Mission</div>
+            <div class="brief-copy">Survive the ocean war and conquer the golden final zone.</div>
+          </div>
+          <div class="brief-card">
+            <div class="brief-title">Desktop</div>
+            <div class="brief-copy">Move with WASD or Arrow keys. Shoot with Space or the red FIRE button.</div>
+          </div>
+          <div class="brief-card">
+            <div class="brief-title">Mobile</div>
+            <div class="brief-copy">Use the colored movement buttons and the FIRE button.</div>
+          </div>
+        </div>
+
+        <div class="boat-title">Choose Your Boat</div>
+        <div class="boat-grid">
+          <button id="boat-standard" class="boat-card selected">
+            <span class="boat-name">Standard Battle Boat</span>
+            <span class="boat-copy">Balanced neon combat craft</span>
+          </button>
+
+          <button id="boat-golden" class="boat-card locked" disabled>
+            <span class="boat-name">Golden Unlock Boat</span>
+            <span class="boat-copy">Unlocked after beating the final boss</span>
+          </button>
+        </div>
+
+        <div id="menu-status" class="menu-status">Golden boat locked. Defeat the Golden Sea Guardian to unlock it.</div>
+
+        <div class="menu-actions">
+          <button id="start-btn" class="primary-btn">Start Mission</button>
+          <button id="sound-btn" class="secondary-btn">Sound: On</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="pause-screen" class="screen hidden">
+      <div class="panel small">
+        <div class="eyebrow">Paused</div>
+        <h2>Hold Position</h2>
+        <p class="lead small-lead">Resume your run, restart the mission, or return to command.</p>
+        <div class="stack-actions">
+          <button id="pause-resume" class="primary-btn">Resume</button>
+          <button id="pause-restart" class="secondary-btn">Restart Run</button>
+          <button id="pause-menu" class="secondary-btn">Return To Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="end-screen" class="screen hidden">
+      <div class="panel small">
+        <div id="end-eyebrow" class="eyebrow">Mission Complete</div>
+        <h2 id="end-title">Victory</h2>
+        <p id="end-subtitle" class="lead small-lead"></p>
+        <div id="end-stats" class="end-stats"></div>
+        <div id="end-unlock" class="unlock-note"></div>
+        <div class="stack-actions">
+          <button id="end-restart" class="primary-btn">Play Again</button>
+          <button id="end-menu" class="secondary-btn">Back To Menu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="desktop-controls" class="hidden">
+    <button id="btn-fire-desktop" class="fire-btn desktop-fire">FIRE</button>
+  </div>
+
+  <div id="mobile-controls" class="hidden">
+    <div class="mobile-left-stack">
+      <button id="mob-up" class="mobile-ctrl forward-btn">▲</button>
+      <button id="mob-down" class="mobile-ctrl backward-btn">▼</button>
+    </div>
+
+    <div class="mobile-right-stack">
+      <button id="btn-fire-mobile" class="fire-btn mobile-fire">FIRE</button>
+
+      <div class="mobile-turn-row">
+        <button id="mob-left" class="mobile-ctrl left-btn">◀</button>
+        <button id="mob-right" class="mobile-ctrl right-btn">▶</button>
+      </div>
+    </div>
+  </div>
+</div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
